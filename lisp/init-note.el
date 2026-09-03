@@ -105,13 +105,14 @@
   '(org-level-5 ((t (:inherit outline-5 :height 1.02))))
   '(org-level-6 ((t (:inherit outline-6 :height 1.00))))
 ) ;;heading的字体大小
+;; [[file:...]] 链接的打开方式，按顺序匹配，第一个命中者生效。
+;; 网页交给浏览器；org/txt/py/el 等 Emacs 认识的文件仍用 Emacs 打开；
+;; 其余（pdf/docx/xlsx/图片/视频/压缩包…）一律交给系统默认程序，
+;; 避免在 Emacs 里打开一堆二进制。
 (setq org-file-apps
-    '(("\\.docx\\'" . default)
-      ("\\.mm\\'" . default)
-      ("\\.x?html?\\'" . default)
-      ("\\.pdf\\'" . default)
-      ("\\.png\\'" . default)
-      (auto-mode . emacs)))
+      '(("\\.x?html?\\'" . default)
+        (auto-mode . emacs)
+        ("\\.*\\'" . default)))
 
 (global-set-key (kbd "C-c i") 'my/org-insert-image-from-clipboard)
 

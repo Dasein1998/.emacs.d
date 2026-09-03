@@ -1,4 +1,9 @@
 ;; -*- lexical-binding: t -*-
+;; Emacs server —— 配合 emacsclient 实现毫秒级启动
+(require 'server)
+(unless (or (daemonp) (server-running-p))
+  (server-start))
+
 (defconst IS-WINDOWS (eq system-type 'windows-nt))
 (defconst IS-LINUX (eq system-type 'gnu/linux))
 (when (eq system-type 'windows-nt)
@@ -83,10 +88,12 @@
 
 
 ;; 核心模块 — 立即加载
+(require 'init-env)
 (require 'init-vertico)       ;; 补全框架，需要尽早就位
 (require 'init-fonts)         ;; 字体设置，需要在 GUI 出现前执行
 (require 'init-buildin)
 (require 'init-key)
+(require 'init-org-path)      ;; 很轻：不加载 org，只注册一个 org-mode-hook
 
 ;; 非核心模块 — Emacs 空闲 1.5 秒后才加载，极大改善启动速度
 (run-with-idle-timer 1 nil
