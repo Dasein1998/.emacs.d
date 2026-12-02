@@ -32,7 +32,8 @@
   (setq enable-recursive-minibuffers t))
 (use-package orderless
   :ensure t
-  :config
+  :defer t
+  :init
   (setq completion-styles '(orderless basic)
         completion-category-defaults nil
         completion-category-overrides '((file (styles partial-completion)))))

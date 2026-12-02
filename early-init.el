@@ -96,7 +96,10 @@
 (advice-add #'display-startup-screen :override #'ignore)
 
 
-;; (setq package-enable-at-startup nil)
+;; 使用预生成的包激活缓存。修改 package-load-list 后运行
+;; M-x package-quickstart-refresh 重新生成缓存。
+(setq package-quickstart t)
+
 (setq initial-frame-alist
       (append initial-frame-alist
               '((left   . 900)
