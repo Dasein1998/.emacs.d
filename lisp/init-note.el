@@ -6,11 +6,9 @@
   :init (slot/vc-install :fetcher "github" :repo "Dasein1998/quick-note")
   :custom
   (quick-note-file "~/org-roam/0v.txt")
-  ;; 你也可以顺便在这里修改其他的自定义选项，比如时间格式：
-  (quick-note-prefix-format "%Y%m%dT%H%M%S")
-  ;; 直接在这里绑定快捷键
-  :bind
-  ("C-c n" . quick-note))
+  ;; 时间戳单独占一行，正文从下一行开始。
+  (quick-note-prefix-format "%Y%m%dT%H%M%S\n")
+  :commands quick-note)
 
 (add-hook 'text-mode-hook
   (lambda ()

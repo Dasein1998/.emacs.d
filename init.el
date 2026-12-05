@@ -52,6 +52,12 @@
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 ;; (setopt custom-file "~/.emacs.d/custom.el")
 ;; (load custom-file t)
+(when IS-WINDOWS
+  ;; 原生 GnuPG 能识别 package.el 传入的 Windows 密钥环路径。
+  (let ((gpg (expand-file-name "~/scoop/apps/gnupg/current/bin/gpg.exe")))
+    (when (file-executable-p gpg)
+      (setq epg-gpg-program gpg))))
+
 (setq package-archives '(("gnu" . "https://mirrors.ustc.edu.cn/elpa/gnu/")
                          ("melpa" . "https://mirrors.ustc.edu.cn/elpa/melpa/")
                          ("nongnu" . "https://mirrors.ustc.edu.cn/elpa/nongnu/")))
@@ -106,6 +112,9 @@
 (require 'init-buildin)
 (require 'init-key)
 (require 'init-org-path)      ;; 很轻：不加载 org，只注册一个 org-mode-hook
+(require 'init-note-reference)
+(require 'init-note-semantic)
+(require 'init-org-transclusion)
 
 ;; 非核心模块 — Emacs 空闲 1.5 秒后才加载，极大改善启动速度
 (run-with-idle-timer 1 nil

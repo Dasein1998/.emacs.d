@@ -117,6 +117,21 @@
 (setq fast-but-imprecise-scrolling nil)
 (setq mouse-wheel-progressive-speed nil) ;;禁止emacs滚动加速
 
+;; 笔记命令前缀。现有 C-c s、C-c b 和 Org-transclusion 正文键位仍可使用。
+(define-prefix-command 'my/note-command-map)
+(global-set-key (kbd "C-c n") #'my/note-command-map)
+(define-key my/note-command-map (kbd "n") #'quick-note)
+(define-key my/note-command-map (kbd "i") #'my/note-reference-insert)
+(define-key my/note-command-map (kbd "b") #'my/note-reference-backlinks)
+(define-key my/note-command-map (kbd "s") #'my/note-semantic-find)
+(define-key my/note-command-map (kbd "u") #'my/note-semantic-update-index)
+(define-key my/note-command-map (kbd "k") #'my/note-semantic-save-api-key)
+(define-key my/note-command-map (kbd "r") #'my/note-reference-random-grid)
+(define-key my/note-command-map (kbd "g") #'my/note-semantic-grid)
+(define-key my/note-command-map (kbd "t") #'my/org-transclusion-insert-note)
+(define-key my/note-command-map (kbd "a") #'org-transclusion-add)
+(define-key my/note-command-map (kbd "m") #'org-transclusion-mode)
+
 (use-package tempel
   :ensure t
   ;; 绑定快捷键用于手动触发表段或跳转
