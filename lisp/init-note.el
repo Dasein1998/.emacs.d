@@ -8,7 +8,7 @@
   (quick-note-file "~/org-roam/0v.txt")
   ;; 时间戳单独占一行，正文从下一行开始。
   (quick-note-prefix-format "%Y%m%dT%H%M%S\n")
-  :commands quick-note)
+  :bind ("C-c n n" . quick-note))
 
 (add-hook 'text-mode-hook
   (lambda ()

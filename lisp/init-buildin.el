@@ -24,8 +24,7 @@
 ;; Persist history over Emacs restarts. Vertico sorts by history position.
 (use-package savehist
   :ensure nil
-  :hook
-  (on-first-input . savehist-mode))
+  :config (savehist-mode 1))
 
 ;; 显示空白字符
 (use-package whitespace

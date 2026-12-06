@@ -106,23 +106,24 @@
 
 
 ;; 核心模块 — 立即加载
+(require 'init-lazy)
 (require 'init-env)
 (require 'init-vertico)       ;; 补全框架，需要尽早就位
 (require 'init-fonts)         ;; 字体设置，需要在 GUI 出现前执行
 (require 'init-buildin)
 (require 'init-key)
 (require 'init-org-path)      ;; 很轻：不加载 org，只注册一个 org-mode-hook
-(require 'init-note-reference)
-(require 'init-note-semantic)
-(require 'init-org-transclusion)
-
-;; 非核心模块 — Emacs 空闲 1.5 秒后才加载，极大改善启动速度
-(run-with-idle-timer 1 nil
-  (lambda ()
-    (require 'init-consult)
-    (require 'init-lazy)
-    (require 'init-note)
-    (require 'init-buildin)))
+(when (let ((load-prefer-newer t))
+        (require 'quick-note-workflow nil t))
+  (setq quick-note-stock-journal-file "~/org-roam/1d1t.txt")
+  (global-set-key (kbd "C-c n") #'quick-note-workflow-map)
+  (global-set-key (kbd "C-c s") #'my/note-semantic-find)
+  (global-set-key (kbd "C-c b") #'my/note-reference-backlinks)
+  (use-package org-transclusion
+    :commands (org-transclusion-mode org-transclusion-add org-transclusion-refresh)))
+(require 'init-consult)
+(require 'init-note)
+(require 'init-buildin)
 
 ;; 初始化完成后恢复 GC 阈值和文件处理器
 (add-hook 'after-init-hook
