@@ -60,7 +60,8 @@
 
 (setq package-archives '(("gnu" . "https://mirrors.ustc.edu.cn/elpa/gnu/")
                          ("melpa" . "https://mirrors.ustc.edu.cn/elpa/melpa/")
-                         ("nongnu" . "https://mirrors.ustc.edu.cn/elpa/nongnu/")))
+                         ("nongnu" . "https://mirrors.ustc.edu.cn/elpa/nongnu/")
+                         ("egfx" . "https://emacs-gfx.github.io/packages/")))
 (when (< emacs-major-version 27)
   (require 'package)
   (package-initialize))
@@ -112,6 +113,43 @@
 (require 'init-fonts)         ;; 字体设置，需要在 GUI 出现前执行
 (require 'init-buildin)
 (require 'init-key)
+(use-package egfx-browser
+  :ensure nil
+  :bind ("C-c W" . egfx-browser-open)
+  :commands egfx-browser-doctor
+  :init
+  (setq egfx-browser-profile-directory
+        (expand-file-name "var/egfx-browser/profile/" user-emacs-directory)))
+
+(defun my/telegram ()
+  "在 Emacs 内打开 Telegram Web。"
+  (interactive)
+  (egfx-browser-open "https://web.telegram.org/k/"))
+
+(when (file-exists-p (expand-file-name "var/telega/telega-server.exe" user-emacs-directory))
+  (add-to-list 'load-path (expand-file-name "var/telega/src" user-emacs-directory))
+  (setq telega-server-command (expand-file-name "var/telega/telega-server.exe" user-emacs-directory)
+        telega-directory (expand-file-name "var/telega/data" user-emacs-directory))
+  (defun my/telega-enable-proxy ()
+    "通过本机 Clash 连接 Telegram。"
+    (interactive)
+    (telega--addProxy
+        '(:server "127.0.0.1" :port 7890 :type (:@type "proxyTypeSocks5"))
+      :enable-p t :callback #'ignore))
+  (add-hook 'telega-before-auth-hook #'my/telega-enable-proxy)
+  (let ((potplayer-directory (expand-file-name "~/scoop/apps/potplayer/current/")))
+    (when (file-executable-p (expand-file-name "PotPlayerMini64.exe" potplayer-directory))
+      (add-to-list 'exec-path potplayer-directory)
+      (setq telega-video-player-command "PotPlayerMini64.exe"
+            telega-video-play-incrementally t)))
+  (defun my/telega ()
+    "启动 Windows 原生 Telegram 客户端。"
+    (interactive)
+    (let ((native-comp-enable-subr-trampolines nil))
+      (require 'telega))
+    (call-interactively #'telega))
+  (global-set-key (kbd "C-c T") #'my/telega))
+
 (require 'init-org-path)      ;; 很轻：不加载 org，只注册一个 org-mode-hook
 (when (let ((load-prefer-newer t))
         (require 'quick-note-workflow nil t))
@@ -123,6 +161,10 @@
     :commands (org-transclusion-mode org-transclusion-add org-transclusion-refresh)))
 (require 'init-consult)
 (require 'init-note)
+(autoload 'next-action-capture "next-action" nil t)
+(autoload 'next-action-open "next-action" nil t)
+(global-set-key (kbd "C-c j") #'next-action-capture)
+(global-set-key (kbd "C-c J") #'next-action-open)
 (require 'init-buildin)
 
 ;; 初始化完成后恢复 GC 阈值和文件处理器

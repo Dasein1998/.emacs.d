@@ -10,10 +10,9 @@
   )
 (vertico-multiform-mode)
 (setq vertico-multiform-commands
-      '((consult-line buffer indexed)))
+      '((consult-line indexed)))
 (setq vertico-multiform-categories
-      '((file grid)
-        (consult-line buffer)))
+      '((file grid)))
 
 (use-package emacs
   :ensure nil

@@ -1,13 +1,46 @@
 ;; -*- lexical-binding: t -*-
 (provide 'init-buildin)
+
+(defvar explicit-pwsh-args)
+(defvar explicit-pwsh.exe-args)
+
+(defun my/pwsh ()
+  "在主目录打开或切换到 PowerShell 缓冲区。"
+  (interactive)
+  (require 'shell)
+  (let ((default-directory (expand-file-name "~/"))
+        (explicit-shell-file-name
+         (or (executable-find "pwsh")
+             (let ((bundled (expand-file-name
+                             "~/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe")))
+               (and (file-executable-p bundled) bundled))
+             (user-error "找不到 pwsh.exe")))
+        (explicit-pwsh-args '("-NoLogo"))
+        (explicit-pwsh.exe-args '("-NoLogo")))
+    (shell "*PowerShell*")))
+
+(global-set-key (kbd "C-c P") #'my/pwsh)
+
 ;; 记录了上次打开文件时光标停留在第几行、第几列
 (use-package saveplace
   :ensure nil
   :hook (after-init . save-place-mode))
+
+;; 恢复上次退出时打开的文件，先加载前 5 个缓冲区。
+(use-package desktop
+  :ensure nil
+  :demand t
+  :init
+  (setq desktop-path (list (expand-file-name "var/desktop/" user-emacs-directory))
+        desktop-restore-eager 5)
+  (make-directory (car desktop-path) t)
+  :config
+  (desktop-save-mode 1))
+
 ;; 高亮当前行。
-;; (use-package hl-line
-;;   :ensure nil
-;;   :hook (after-init . global-hl-line-mode))
+(use-package hl-line
+  :ensure nil
+  :hook (after-init . global-hl-line-mode))
 ;; 选中文本后，可直接输入，省去删除操作
 (use-package delsel
   :ensure nil
