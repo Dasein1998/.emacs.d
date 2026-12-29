@@ -2,6 +2,21 @@
 
 
 (provide 'init-note)
+
+(setq org-src-fontify-natively nil)
+(defadvice org-open-at-point (after my-org-open-at-point activate)
+  (while (>  (count-windows) 2)
+    (delete-window (cadr (window-list-1)))))
+
+(when (let ((load-prefer-newer t))
+        (require 'quick-note-workflow nil t))
+  (setq quick-note-stock-journal-file "~/org-roam/1d1t.txt")
+  (global-set-key (kbd "C-c n") #'quick-note-workflow-map)
+  (global-set-key (kbd "C-c s") #'my/note-semantic-find)
+  (global-set-key (kbd "C-c b") #'my/note-reference-backlinks)
+  (use-package org-transclusion
+    :commands (org-transclusion-mode org-transclusion-add org-transclusion-refresh)))
+
 (use-package quick-note
   :init (slot/vc-install :fetcher "github" :repo "Dasein1998/quick-note")
   :custom

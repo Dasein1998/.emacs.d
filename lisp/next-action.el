@@ -1,4 +1,4 @@
-;;; next-action.el --- Turn a thought into a next action -*- lexical-binding: t; -*-
+&;;; next-action.el --- Turn a thought into a next action -*- lexical-binding: t; -*-
 
 (require 'org)
 (require 'org-capture)

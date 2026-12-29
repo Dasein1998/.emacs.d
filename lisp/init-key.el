@@ -1,6 +1,14 @@
 ;; -*- lexical-binding: t -*-
 
 (provide 'init-key)
+
+(autoload 'my/codex "init-codex" nil t)
+(global-set-key (kbd "C-c Q") #'my/codex)
+(autoload 'next-action-capture "next-action" nil t)
+(autoload 'next-action-open "next-action" nil t)
+(global-set-key (kbd "C-c j") #'next-action-capture)
+(global-set-key (kbd "C-c J") #'next-action-open)
+
 ;; (global-set-key (kbd "M-f") 'forward-char)
 ;; (global-set-key (kbd "M-b") 'backward-char)
 ; (global-unset-key (kbd "M-<"))

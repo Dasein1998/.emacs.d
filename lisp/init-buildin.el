@@ -32,6 +32,7 @@
   :demand t
   :init
   (setq desktop-path (list (expand-file-name "var/desktop/" user-emacs-directory))
+        desktop-load-locked-desktop nil
         desktop-restore-eager 5)
   (make-directory (car desktop-path) t)
   :config
