@@ -161,6 +161,8 @@
     :commands (org-transclusion-mode org-transclusion-add org-transclusion-refresh)))
 (require 'init-consult)
 (require 'init-note)
+(autoload 'my/codex "init-codex" nil t)
+(global-set-key (kbd "C-c Q") #'my/codex)
 (autoload 'next-action-capture "next-action" nil t)
 (autoload 'next-action-open "next-action" nil t)
 (global-set-key (kbd "C-c j") #'next-action-capture)

@@ -22,7 +22,7 @@
   "Setup fonts."
   (when (display-graphic-p)
     ;; Set default font
-    (cl-loop for font in '("LXGW WenKai Mono" "Sarasa Term SC Nerd" "Iosevka" "Cascadia Code" "Fira Code" "Jetbrains Mono" "SF Mono" "Hack" "Source Code Pro" "Menlo" "Monaco" "DejaVu Sans Mono" "Consolas")
+    (cl-loop for font in '("LXGW WenKai Mono" "霞鹜文楷等宽" "Sarasa Term SC Nerd" "Iosevka" "Cascadia Code" "Fira Code" "Jetbrains Mono" "SF Mono" "Hack" "Source Code Pro" "Menlo" "Monaco" "DejaVu Sans Mono" "Consolas")
              when (font-installed-p font)
              return (set-face-attribute 'default nil
                                         :family font
@@ -31,6 +31,9 @@
                                                       (t 110))
                                         ))))
 ; (centaur-setup-fonts)
+(when (require 'neomacs-effects nil t)
+  (neomacs-visual-effects-mode -1))
+
 (add-hook 'window-setup-hook #'centaur-setup-fonts)
 (add-hook 'server-after-make-frame-hook #'centaur-setup-fonts)
 (set-charset-priority 'unicode)
