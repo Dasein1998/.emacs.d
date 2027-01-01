@@ -2,7 +2,12 @@
 
 (use-package magit
   :ensure nil
-  :init (slot/vc-install :repo "roife/magit" :rev "main" :lisp-dir "lisp")
   :commands magit-status)
+
+(with-eval-after-load 'package-vc
+  (unless (assq 'magit package-vc-selected-packages)
+    (add-to-list 'package-vc-selected-packages
+                 '(magit :url "https://github.com/roife/magit"
+                         :branch "main" :lisp-dir "lisp"))))
 
 (provide 'init-magit)

@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t -*-
+
 ;; 保存原值，用于 init 加载完成后恢复
 (defvar my/init-file-name-handler-alist file-name-handler-alist
   "Original `file-name-handler-alist' before initialization.")
@@ -16,7 +18,6 @@
 ;;(setq-default mode-line-format nil)          ; Prevent flashing of unstyled modeline at startup
 ;; Inhibit resizing Puremacs frame
 (setq frame-inhibit-implied-resize t)
-(setq warning-minimum-level :emergency)
 ;; To suppress flashing at startup
 (setq-default inhibit-redisplay t
               inhibit-message t)

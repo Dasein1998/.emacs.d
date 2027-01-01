@@ -15,6 +15,7 @@
   (global-set-key (kbd "C-c s") #'my/note-semantic-find)
   (global-set-key (kbd "C-c b") #'my/note-reference-backlinks)
   (use-package org-transclusion
+    :ensure nil
     :commands (org-transclusion-mode org-transclusion-add org-transclusion-refresh)))
 
 (use-package quick-note
@@ -56,7 +57,7 @@
       (save-excursion
         (goto-char (point-min))
         (forward-line (1- start-line))
-        (while (<= (line-number-at-pos) end-line)
+        (dotimes (_ (1+ (- end-line start-line)))
           (beginning-of-line)
           (unless (looking-at "x ")
             (if (looking-at "[0-9]\\{4\\}-[0-9]\\{2\\}-[0-9]\\{2\\} ")
